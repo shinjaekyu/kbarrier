@@ -79,9 +79,10 @@
       <span class="eyebrow">문의</span>
       <h1>유통·수출 문의를 기다립니다.</h1>
       <p>국내 유통 · 브랜드 협업 · 해외 수출</p>
+      <p style="font-size:15px"><a href="/assets/snjk-k-barrier-product-sheet.pdf" style="text-decoration:underline">제품 소개서 PDF 내려받기</a></p>
       <p style="font-size:15px">이메일 문의: <a href="mailto:jackbro_s@naver.com">jackbro_s@naver.com</a></p>
       <div class="btns" style="margin-top:18px"><a class="btn accent" href="http://pf.kakao.com/_xjTDkG" target="_blank" rel="noopener">카카오톡 채널로 문의 ↗</a><a class="btn ghost" href="tel:0260800252">전화 02-6080-0252</a></div>
-      <p style="font-size:14px;color:var(--gray);margin-top:10px">전화 상담은 평일 13:00~17:00에 받습니다. 토·일·공휴일은 쉽니다. 아래 문의 폼은 보내기를 누르면 사용 중인 메일 앱이 열리고, 메일을 보내야 접수됩니다.</p>
+      <p style="font-size:14px;color:var(--gray);margin-top:10px">전화 상담은 평일 13:00~17:00에 받습니다. 토·일·공휴일은 쉽니다. 샘플 신청은 문의 유형에서 '샘플 신청 (사업자)'를 골라 주세요. 샘플 제공 여부와 수량, 보내는 방법은 확인 후 따로 안내합니다. 아래 문의 폼은 보내기를 누르면 사용 중인 메일 앱이 열리고, 메일을 보내야 접수됩니다.</p>
       <div class="tabs" role="tablist" aria-label="문의 폼 언어">
         <button type="button" role="tab" id="tab-kr" aria-selected="true" aria-controls="form-kr">국내 문의</button>
         <button type="button" role="tab" id="tab-en" aria-selected="false" aria-controls="form-en" class="en">International Inquiries</button>
@@ -106,6 +107,7 @@
           <p><label for="kr-type">문의 유형</label>
             <select id="kr-type" name="type" required>
               <option value="">선택해 주세요</option>
+              <option value="샘플 신청 (사업자)">샘플 신청 (사업자)</option>
               <option>국내 유통</option>
               <option>병원·약국 유통</option>
               <option>제품 자료 요청 (전성분표·시험 성적서)</option>
@@ -115,6 +117,15 @@
               <option>기타</option>
             </select></p>
         </div>
+        <p><label for="kr-biz">업종</label>
+          <select id="kr-biz" name="biz">
+            <option value="">선택해 주세요</option>
+            <option>병원·의원</option>
+            <option>약국</option>
+            <option>에스테틱·뷰티 매장</option>
+            <option>온라인 판매</option>
+            <option>기타</option>
+          </select></p>
         <fieldset><legend>관심 제품</legend>
           <label class="chk"><input type="checkbox" id="kr-p1" name="product" value="rereju"> 리리쥬 리페어크림</label>
           <label class="chk"><input type="checkbox" id="kr-p2" name="product" value="bruise"> 부르즈크림</label>
@@ -207,10 +218,12 @@
         var k=label(x);if(!(k in rows)){rows[k]=[];order.push(k)}rows[k].push(v);
       });
       var body=order.map(function(k){return k+': '+rows[k].join(', ')}).join('\n');
-      location.href='mailto:jackbro_s@naver.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      var sj=subject;if(f.id==='form-kr'&&document.getElementById('kr-type').value==='샘플 신청 (사업자)'){sj='[SNJK 샘플 신청]'}
+      location.href='mailto:jackbro_s@naver.com?subject='+encodeURIComponent(sj)+'&body='+encodeURIComponent(body);
       el.textContent=note;
     });
   }
+  try{var q=new URLSearchParams(location.search).get('type');if(q==='sample'){document.getElementById('kr-type').value='샘플 신청 (사업자)';}}catch(err){}
   hook(fk,'kr-result','필수 항목을 입력하고 개인정보 수집·이용에 동의해 주세요.','메일 앱이 열리면 보내기를 눌러 주세요. 메일 앱이 열리지 않으면 jackbro_s@naver.com 로 직접 보내 주세요. 첨부 자료는 메일에 함께 넣어 주세요.','[SNJK 문의]');
   hook(fe,'en-result','Please fill in the required fields and tick the consent box.','Your email app should open with the message ready to send. If it does not, please email jackbro_s@naver.com directly. Attach any files to that email.','[SNJK Inquiry]');
 })();
