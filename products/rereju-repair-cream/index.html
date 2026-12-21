@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
 {
@@ -174,150 +174,195 @@
   </div>
 </header>
 
-<main id="top">
-<div class="view on" id="rereju">
-
-  <section class="hero">
-    <div class="wrap split">
+<main id="top" class="ds">
+<style>
+.ds{--mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;background:#fff}
+.ds .w{max-width:1120px;margin:0 auto;padding:0 var(--gutter,22px)}
+.ds-band{background:var(--ink);color:#fff;padding:clamp(36px,5vw,60px) 0 0}
+.ds-band .lab{font:500 12px/1 var(--mono);letter-spacing:.12em;color:#9FB8BA;text-transform:uppercase}
+.ds-band h1{font:800 clamp(48px,7vw,88px)/1 var(--font-en);letter-spacing:-.03em;margin:14px 0 8px;color:#fff}
+.ds-band .sub{color:#C9D3D6;font-size:17px;margin:0 0 28px}
+.ds-band .line{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12.5px/1.6 var(--mono);color:#9FB8BA;padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line);margin-top:-1px}
+@media(min-width:860px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tiles div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 20px 18px;background:#fff}
+.tiles small{display:block;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--gray);text-transform:uppercase}
+.tiles b{display:block;font:700 clamp(22px,2.6vw,30px)/1.2 var(--font-en);margin-top:10px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tiles span{display:block;font-size:13px;color:var(--gray);margin-top:6px}
+.ds-body{padding:56px 0 72px}
+.sec2{display:grid;grid-template-columns:1fr;gap:6px 48px;padding:30px 0;border-top:1px solid var(--line)}
+@media(min-width:980px){.sec2{grid-template-columns:160px minmax(0,1fr) 240px}}
+.sec2 .h{font:600 12px/1.5 var(--mono);color:var(--accent);letter-spacing:.06em}
+.sec2 .h strong{display:block;font:700 19px/1.4 var(--font-kr);color:var(--ink);letter-spacing:0;margin-top:4px}
+.sec2 .c{font-size:16.5px;line-height:1.85;color:var(--ink)}
+.sec2 .c p{margin:0 0 14px}
+.sec2 .sn{font-size:12.5px;line-height:1.6;color:var(--gray);border-left:2px solid var(--accent-soft,#DCE9E9);padding-left:12px;align-self:start}
+.sec2 .sn p{margin:0 0 10px}
+.sec2 .sn em{font-style:normal;font:600 10.5px/1 var(--mono);color:var(--accent);display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+.dl2{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--ink);font-size:15px}
+.dl2 dt,.dl2 dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+.dl2 dt{color:var(--gray);font:500 12.5px/1.9 var(--mono)}
+.dl2 dd{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.dl2{grid-template-columns:110px 1fr}}
+.qa2 .q{font-weight:700;margin:18px 0 4px}.qa2 .q span{font:700 12px var(--mono);color:var(--accent);margin-right:8px}
+.qa2 .a{margin:0 0 4px}
+.refs2{margin:0;padding-left:22px;font-size:14px;line-height:1.7}
+.refs2 li{margin-bottom:8px}.refs2 a{color:var(--accent);word-break:break-all}
+.hist2{font:500 13px/1.9 var(--mono);color:var(--gray);margin:0;padding:0;list-style:none}
+.hist2 b{color:var(--ink);font-family:var(--font-kr);font-weight:500;margin-left:10px}
+.dlbox{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.dlbox a{font:600 13px/1 var(--mono);border:1px solid var(--ink);padding:10px 14px;border-radius:2px;color:var(--ink)}
+.note2{font-size:13.5px;color:var(--gray)}
+</style>
+<style>
+.ds-band .grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:end}
+@media(min-width:900px){.ds-band .grid{grid-template-columns:1.25fr .75fr}}
+.ds-band .pimg{background:#fff;border-radius:6px 6px 0 0;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ds-band .pimg img{width:86%;height:86%;object-fit:contain}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 28px}
+.acts a{font:600 14px/1 var(--font-kr);padding:13px 16px;border-radius:2px;border:1px solid rgba(255,255,255,.35);color:#fff}
+.acts a.pri{background:#fff;color:var(--ink);border-color:#fff}
+.tbl2{width:100%;border-collapse:collapse;font-size:15px;border-top:1px solid var(--ink)}
+.tbl2 th,.tbl2 td{text-align:left;vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--line)}
+.tbl2 thead th{font:500 12px/1.4 var(--mono);color:var(--gray);text-transform:uppercase;letter-spacing:.04em}
+.tbl2 td.n{font:600 15px/1.5 var(--font-en);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent)}
+.tbl2 tbody th{font-weight:700;white-space:nowrap}
+.intent{display:grid;gap:22px}
+.intent h4{margin:0 0 6px;font-size:17px}.intent h4 small{font:600 11.5px var(--mono);color:var(--accent);margin-right:8px;letter-spacing:.04em}
+.intent p{margin:0 0 6px;font-size:15.5px;line-height:1.8}
+.figs{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+@media(min-width:640px){.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.figs figure{margin:0}.figs .box{background:#fff;border:1px solid var(--line);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.figs img{width:100%;height:100%;object-fit:cover;display:block}.figs .box img.fit{object-fit:contain;height:auto}
+.figs figcaption{font-size:13px;color:var(--gray);margin-top:8px;line-height:1.6}
+.dsteps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dsteps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;font-size:15.5px}
+.dsteps li:before{content:counter(s,decimal-leading-zero);font:600 13px/1.7 var(--mono);color:var(--accent)}
+.inci{columns:2 220px;column-gap:28px;list-style:none;padding:0;margin:0;font-size:14px;line-height:1.55}
+.inci li{break-inside:avoid;padding:4px 0;border-bottom:1px dotted var(--line)}
+.inci li span{font:500 11px var(--mono);color:var(--gray);margin-right:8px}
+.ds .faq details{border-bottom:1px solid var(--line)}
+</style>
+  <section class="ds-band">
+    <div class="w grid">
       <div>
-        <span class="eyebrow">제품 · K-Barrier</span>
-        <h1>리리쥬 리페어크림</h1>
-        <p><span lang="en">Re:reju Repair Cream</span> · 첫 단계에 바르는 크림</p>
-        <ul class="chips" style="margin-bottom:30px"><li>PDRN 8,000ppm</li><li>TECA 1%</li><li>D-판테놀 1%</li><li>나이아신아마이드 2%</li><li>알란토인 0.3%</li><li>30ml</li></ul>
-        <div class="btns">
-          <a class="btn accent" href="/contact/">유통·수출 문의</a><a class="btn ghost" href="/contact/?type=sample">사업자 샘플 신청</a>
-          <a class="btn ghost" href="https://snjkmall.com/product/detail.html?product_no=91" target="_blank" rel="noopener">도매몰에서 구매 ↗</a>
-          <a class="btn ghost" href="/products/">제품 목록</a>
+        <span class="lab">SNJK Product Data · K-Barrier</span>
+        <h1 style="font-family:var(--font-kr);font-size:clamp(40px,5.4vw,68px);letter-spacing:-.03em">리리쥬 리페어크림</h1>
+        <p class="sub"><span lang="en">Re:reju Repair Cream</span> · 30ml · 가벼운 유백빛 젤 · 미백·주름개선 2중 기능성화장품</p>
+        <div class="acts">
+          <a class="pri" href="https://snjkmall.com/product/detail.html?product_no=91" target="_blank" rel="noopener">도매몰에서 구매 ↗</a>
+          <a href="/contact/?type=sample">사업자 샘플 신청</a>
+          <a href="/contact/">유통·수출 문의</a>
+          <a href="/assets/snjk-k-barrier-product-sheet.pdf">소개서 PDF ↓</a>
         </div>
       </div>
-      <div class="slot photo" style="aspect-ratio:1/1"><img src="/images/rereju-tube.jpg" alt="리리쥬 리페어크림 30ml 튜브 정면"></div>
+      <div class="pimg"><img src="/images/rereju-tube.jpg" alt="리리쥬 리페어크림 30ml 튜브 정면"></div>
     </div>
+    <div class="w"><div class="line"><span>시험번호 DrSSL-1-Ko-260318-01</span><span>제조 주식회사 온코스메틱</span><span>책임판매 오늘시작</span><span>유통 주식회사 에스앤제이케이</span></div></div>
   </section>
-
-  <section class="sec diff">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">제품 차별점</span><h2>리리쥬 리페어크림은 무엇이 다른가요?</h2><p>확인된 자료를 기준으로 여섯 가지를 정리했습니다.</p></div>
-      <ul class="difflist">
-        <li><b class="fig">8,000ppm</b><strong>PDRN 함량을 숫자로 공개</strong><span>연어 DNA에서 얻은 PDRN을 완제품 기준 8,000ppm(0.8%) 담았습니다. 전성분표의 소듐디엔에이 함량입니다.</span></li>
-        <li><b class="fig">5가지</b><strong>주요 원료 함량 공개</strong><span>PDRN 8,000ppm, TECA 1%, D-판테놀 1%, 나이아신아마이드 2%, 알란토인 0.3%. 모두 완제품 기준입니다.</span></li>
-        <li><b class="fig">2중</b><strong>미백·주름개선 기능성화장품</strong><span>식품의약품안전처 심사를 마친 미백·주름개선 2중 기능성화장품입니다.</span></li>
-        <li><b class="fig">0.000</b><strong>피부 자극 시험 무자극성</strong><span>성인 30명을 대상으로 한 인체적용시험(폐쇄첩포)에서 자극지수 0.000, 무자극성으로 판정받았습니다.</span></li>
-        <li><b class="fig">56종</b><strong>전성분 전체 공개</strong><span>전성분 56종을 이 페이지에 모두 적었습니다. 거래 상담 시 전성분표를 제공합니다.</span></li>
-        <li><b class="fig">10개입</b><strong>매장용 진열 상자</strong><span>30ml 튜브 10개가 들어가는 매장 진열 상자에 담겨 있습니다.</span></li>
-      </ul>
-      <p class="note">시험기관 ㈜더마코스메틱 피부과학연구소, 시험 기간 2026.03.18~03.20. 피부 반응은 개인에 따라 다를 수 있습니다.</p>
+  <div class="w">
+    <div class="tiles">
+      <div><small>자극지수</small><b>0.000</b><span>인체적용시험 30명 · 무자극성</span></div>
+      <div><small>PDRN</small><b>8,000ppm</b><span>완제품 0.8% · 소듐디엔에이 기준</span></div>
+      <div><small>나이아신아마이드</small><b>2%</b><span>미백 기능성 고시 원료</span></div>
+      <div><small>전성분</small><b>56종</b><span>이 페이지에 모두 공개</span></div>
     </div>
-  </section>
+  </div>
 
-  <section class="sec soft">
-    <div class="wrap split start">
-      <div class="head"><span class="eyebrow">제품 개요</span><h2>어떤 제품인가요</h2></div>
-      <div>
-        <p style="font-size:clamp(17px,1.5vw,20px);max-width:32em">리리쥬 리페어크림은 K-Barrier 라인의 크림입니다. PDRN 8,000ppm, TECA 1%, D-판테놀 1%, 나이아신아마이드 2%, 알란토인 0.3%를 담았습니다. 미백·주름개선 2중 기능성화장품이며, 용량은 30ml입니다.</p>
-        <p class="note">표기한 함량은 모두 완제품 기준입니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">주요 원료</span><h2>무엇이 얼마나 들어 있나요</h2><p>원료별 자세한 설명은 <a href="/products/ingredients/" style="border-bottom:1px solid currentColor">원료 사전</a>에서 이어집니다.</p></div>
-      <div class="scroll">
-        <table class="tbl">
-          <thead><tr><th scope="col">원료</th><th scope="col">완제품 함량</th><th scope="col">원료 설명</th></tr></thead>
+  <div class="w ds-body">
+    <section class="sec2" id="formula">
+      <div class="h">01 · FORMULA<strong>무엇이 얼마나<br>들어 있나요</strong></div>
+      <div class="c">
+        <table class="tbl2">
+          <thead><tr><th>원료</th><th>완제품 함량</th><th>원료 설명</th></tr></thead>
           <tbody>
-            <tr><th scope="row">PDRN</th><td class="num">8,000ppm (0.8%, 소듐디엔에이 기준)</td><td>폴리데옥시리보뉴클레오타이드의 줄임말로, DNA를 잘게 나눈 조각 형태의 원료입니다. 이 제품에는 연어에서 얻은 PDRN 원료(H&amp;B LABS MicroPDRN-P)를 썼습니다.</td></tr>
-            <tr><th scope="row">TECA</th><td class="num">1%</td><td>병풀에서 얻은 세 가지 성분(아시아티코사이드, 아시아틱애씨드, 마데카식애씨드)을 묶어 부르는 이름입니다.</td></tr>
-            <tr><th scope="row">D-판테놀</th><td class="num">1%</td><td>프로비타민 B5로도 불리는 원료로, 화장품에 보습 성분으로 널리 쓰입니다.</td></tr>
-            <tr><th scope="row">나이아신아마이드</th><td class="num">2%</td><td>비타민 B3의 한 형태로, 식약처가 고시한 미백 기능성 원료입니다.</td></tr>
-            <tr><th scope="row">아데노신</th><td class="num">미공개</td><td>식약처가 고시한 주름개선 기능성 원료입니다.</td></tr>
-            <tr><th scope="row">알란토인</th><td class="num">0.3%</td><td>화장품에 피부 컨디셔닝 성분으로 쓰이는 원료입니다.</td></tr>
+            <tr><th><a href="/products/ingredients/pdrn/" style="text-decoration:underline">PDRN</a></th><td class="n">8,000ppm</td><td>DNA를 잘게 나눈 조각 형태의 원료. 전성분 표시명 소듐디엔에이. H&amp;B LABS MicroPDRN-P 사용</td></tr>
+            <tr><th><a href="/products/ingredients/teca/" style="text-decoration:underline">TECA</a></th><td class="n">1%</td><td>병풀에서 얻은 아시아티코사이드, 아시아틱애씨드, 마데카식애씨드를 정해진 비율로 맞춘 원료</td></tr>
+            <tr><th><a href="/products/ingredients/panthenol/" style="text-decoration:underline">D-판테놀</a></th><td class="n">1%</td><td>프로비타민 B5. 배합 목적 피부컨디셔닝제(보습제)</td></tr>
+            <tr><th><a href="/products/ingredients/niacinamide/" style="text-decoration:underline">나이아신아마이드</a></th><td class="n">2%</td><td>비타민 B3의 한 형태. 식약처 고시 미백 기능성 원료</td></tr>
+            <tr><th><a href="/products/ingredients/adenosine/" style="text-decoration:underline">아데노신</a></th><td class="n">공개 안 함</td><td>식약처 고시 주름개선 기능성 원료</td></tr>
+            <tr><th><a href="/products/ingredients/allantoin/" style="text-decoration:underline">알란토인</a></th><td class="n">0.3%</td><td>배합 목적 피부컨디셔닝제·피부보호제</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">원료 설명은 원료 자체에 대한 정보이며, 완제품의 효능을 뜻하지 않습니다.</p>
-    </div>
-  </section>
+      <aside class="sn"><p><em>제품 자료</em>함량은 모두 완제품 기준. 리리쥬 리페어크림 제품 자료(책임판매업자 오늘시작), 제조사 확인 2026-12</p><p><em>고시</em>기능성 원료는 식약처 고시 기준</p><p><em>주의</em>원료 설명은 원료 자체에 대한 정보이며, 완제품의 효능을 뜻하지 않습니다.</p></aside>
+    </section>
 
-  <section class="sec soft" id="why">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">기획 의도</span><h2>이 원료를 넣은 이유</h2><p>K-Barrier는 더마코스메틱을 지향하는 홈케어 라인입니다. 원료를 먼저 정하고 처방을 짰으며, 공개할 수 있는 함량은 숫자로 밝혔습니다. 아래는 원료마다 고른 기준과 확인된 성질입니다.</p></div>
-      <div class="deep">
-        <article><span class="no">01 · 중심 원료</span><h3>PDRN 8,000ppm</h3>
-          <p><b>원료의 성질</b> H&amp;B LABS의 MicroPDRN-P 원료입니다. 연어의 정소·정자에서 분리·정제한 PDRN을 250bp 수준의 저분자로 가공한 액상 원료로, 원료 속 PDRN 함량은 2.0%입니다. 전성분표에는 '소듐디엔에이'로 적고, 성분사전의 배합 목적은 피부컨디셔닝제입니다.</p>
-          <p><b>넣은 이유</b> 리리쥬의 중심 원료로 정했습니다. 그래서 원료 이름을 밝히고, 완제품 속 소듐디엔에이 함량(8,000ppm, 0.8%)을 숫자로 공개합니다. <a href="/products/ingredients/pdrn/" style="text-decoration:underline">원료 자세히 보기</a></p></article>
-        <article><span class="no">02 · 병풀 정량 원료</span><h3>TECA 1%</h3>
-          <p><b>원료의 성질</b> 병풀에서 얻은 아시아티코사이드(40%), 아시아틱애씨드(약 30%), 마데카식애씨드(약 30%)를 정해진 비율로 맞춘 원료입니다. 배합 목적은 피부컨디셔닝제입니다.</p>
-          <p><b>넣은 이유</b> 같은 병풀 원료라도 일반 병풀추출물이 아니라, 성분 세 가지의 비율이 정해진 정량 원료를 골랐습니다. 전성분표에는 세 성분이 각각 적힙니다. <a href="/products/ingredients/teca/" style="text-decoration:underline">원료 자세히 보기</a></p></article>
-        <article><span class="no">03 · 보습 관리 원료</span><h3>D-판테놀 1% · 알란토인 0.3%</h3>
-          <p><b>원료의 성질</b> 판테놀은 비타민 B5의 알코올형 물질로 배합 목적은 피부컨디셔닝제(보습제)입니다. 알란토인의 배합 목적은 피부컨디셔닝제와 피부보호제입니다.</p>
-          <p><b>넣은 이유</b> 건조한 피부의 보습 관리에 맞춰, 보습제와 피부보호제로 쓰이는 두 원료를 함께 담고 함량을 공개했습니다. <a href="/products/ingredients/panthenol/" style="text-decoration:underline">원료 자세히 보기</a></p></article>
-        <article><span class="no">04 · 기능성 원료</span><h3>나이아신아마이드 2% · 아데노신</h3>
-          <p><b>원료의 성질</b> 식약처 고시에 미백(나이아신아마이드, 고시 함량 2~5%)과 주름개선(아데노신) 기능성 원료로 올라 있는 성분입니다.</p>
-          <p><b>넣은 이유</b> 미백·주름개선 2중 기능성화장품으로 만들기 위해 넣었습니다. 기능성 표현은 식약처 심사·보고를 마친 범위 안에서만 씁니다. <a href="/products/ingredients/niacinamide/" style="text-decoration:underline">원료 자세히 보기</a></p></article>
+    <section class="sec2" id="why">
+      <div class="h">02 · INTENT<strong>이 원료를<br>넣은 이유</strong></div>
+      <div class="c intent">
+        <div><h4><small>01</small>PDRN 8,000ppm · 중심 원료</h4><p>연어의 정소·정자에서 분리·정제한 PDRN을 250bp 수준으로 가공한 액상 원료(원료 속 PDRN 2.0%)입니다. 중심 원료로 정했기 때문에 원료 이름을 밝히고, 완제품 속 소듐디엔에이 함량을 숫자로 공개합니다.</p></div>
+        <div><h4><small>02</small>TECA 1% · 병풀 정량 원료</h4><p>일반 병풀추출물이 아니라, 세 성분의 비율이 정해진 정량 원료를 골랐습니다. 전성분표에는 세 성분이 각각 적힙니다.</p></div>
+        <div><h4><small>03</small>D-판테놀 1% · 알란토인 0.3%</h4><p>건조한 피부의 보습 관리에 맞춰 보습제와 피부보호제로 쓰이는 두 원료를 함께 담고 함량을 공개했습니다.</p></div>
+        <div><h4><small>04</small>나이아신아마이드 2% · 아데노신</h4><p>미백·주름개선 2중 기능성화장품으로 만들기 위해 넣었습니다. 기능성 표현은 식약처 심사·보고를 마친 범위 안에서만 씁니다.</p></div>
       </div>
-      <p class="note">원료의 성질은 원료 자체에 대한 정보이며, 완제품의 효능을 뜻하지 않습니다. 배합 목적은 대한화장품협회 화장품 성분사전 기준입니다.</p>
-    </div>
-  </section>
+      <aside class="sn"><p><em>원료사 자료</em>MicroPDRN-P 규격 자료(조성표)</p><p><em>성분사전</em>배합 목적 기준</p></aside>
+    </section>
 
-  <section class="sec soft">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">제형 · 사용 방법 · 전성분</span><h2>사용 정보</h2></div>
-      <div class="blocks">
-        <div class="block"><h3>제형과 사용감</h3><p>가벼운 유백빛 젤 타입입니다. 모든 피부 타입에 사용할 수 있습니다.</p></div>
-        <div class="block"><h3>사용 방법</h3><p>세안 후 토너 다음 단계에 사용합니다. 적당량을 얼굴 전체에 펴 바르고 손바닥 온기로 흡수시킵니다. 아침과 저녁에 사용합니다.</p></div>
-        <div class="block"><h3>사용할 때의 주의사항</h3><p>사용 중이나 사용 후 직사광선으로 붉은 반점, 부어오름, 가려움 같은 이상 증상이 생기면 전문의와 상담하세요. 상처가 있는 부위에는 사용을 자제하세요. 어린이 손이 닿지 않는 곳에, 직사광선을 피해 보관하세요.</p></div>
-        <div class="block" style="grid-column:1/-1"><h3>전성분</h3><p style="line-height:1.8">정제수, 다이프로필렌글라이콜, 글리세린, 부틸렌글라이콜, 카프릴릴메티콘, 나이아신아마이드, 1,2-헥산다이올, 카프릴릭/카프릭트라이글리세라이드, 베타인, 판테놀, 소듐디엔에이, 세테아릴올리베이트, C14-22 알코올, 솔비탄올리베이트, 세틸알코올, 알란토인, 암모늄아크릴로일다이메틸타우레이트/브이피코폴리머, 카보머, 트로메타민, 하이드로제네이티드 레시틴, C12-20 알킬글루코사이드, 알라닌, 스테아릴알코올, 레반, 락토바실러스/석류발효추출물, 에틸헥실글리세린, 토코페릴아세테이트, 아데노신, 아시아티코사이드, 마데카식애씨드, 아시아틱애씨드, 미리스틸알코올, 다이소듐이디티에이, 라우릴알코올, 소듐하이알루로네이트, 아미노부티릭애씨드, 글라이신, 글루타믹애씨드, 알지닌, 사이아노코발아민, 아스파틱애씨드, 자주천인국추출물, 꿀추출물, 하이알루로닉애씨드, 하이드롤라이즈드하이알루로닉애씨드, 하이드롤라이즈드소듐하이알루로네이트, 하이드록시프로필트라이모늄하이알루로네이트, 라이신, 포타슘하이알루로네이트, 세린, 소듐하이알루로네이트크로스폴리머, 트레오닌, 시스테인, 히스티딘, 타이로신, 소듐아세틸레이티드하이알루로네이트</p></div>
+    <section class="sec2" id="evidence">
+      <div class="h">03 · EVIDENCE<strong>피부 자극 시험과<br>용기 표기</strong></div>
+      <div class="c">
+        <dl class="dl2">
+          <dt>시험 종류</dt><dd>인체적용시험 (폐쇄첩포 시험)</dd>
+          <dt>시험기관</dt><dd>㈜더마코스메틱 피부과학연구소</dd>
+          <dt>시험번호</dt><dd>DrSSL-1-Ko-260318-01</dd>
+          <dt>시험 기간</dt><dd>2026.03.18 ~ 03.20</dd>
+          <dt>시험 대상</dt><dd>30명 (만 20~59세, 평균 47.7세), 전원 완료</dd>
+          <dt>판정 기준</dt><dd>Frosch &amp; Kligman, CTFA</dd>
+          <dt>보고일</dt><dd>2026.03.25</dd>
+          <dt>결과</dt><dd><b>자극지수 0.000 · 무자극성</b></dd>
+        </dl>
+        <div class="figs" style="grid-template-columns:1fr">
+          <figure><div class="box" style="aspect-ratio:auto;padding:18px"><img class="fit" src="/images/rereju-label-back.jpg" alt="리리쥬 튜브 뒷면의 미백 및 주름개선 이중기능성 표기와 책임판매업자·제조업자 표기"></div><figcaption>튜브 뒷면 표기. 미백 및 주름개선 이중기능성, 책임판매업자 오늘시작, 제조업자 ㈜온코스메틱, 용량 30ml.</figcaption></figure>
+        </div>
       </div>
-    </div>
-  </section>
+      <aside class="sn"><p><em>성적서</em>시험 성적서 사본은 거래 상담 시 제공합니다.</p><p><em>주의</em>모든 사람에게 자극이 없다는 뜻은 아닙니다. 피부 반응은 개인에 따라 다를 수 있습니다.</p><div class="dlbox"><a href="/contact/?type=sample">샘플 신청 →</a></div></aside>
+    </section>
 
-  <section class="sec">
-    <div class="wrap split start">
-      <div class="head">
-        <span class="eyebrow">시험 결과</span>
-        <h2>피부 자극 시험<br>무자극성 판정</h2>
-        <p>피부 반응은 개인에 따라 다를 수 있습니다.</p>
+    <section class="sec2" id="use">
+      <div class="h">04 · TEXTURE &amp; USE<strong>제형과<br>사용 방법</strong></div>
+      <div class="c">
+        <div class="figs" style="margin-top:0;margin-bottom:22px">
+          <figure><div class="box"><img src="/images/rereju-texture.jpg" alt="AI로 만든 유백빛 젤 제형 연출 이미지"></div><figcaption>AI로 만든 연출 이미지입니다. 실제 제형은 가벼운 유백빛 젤입니다.</figcaption></figure>
+          <div>
+            <p style="margin:0 0 10px;font-weight:700">사용 방법</p>
+            <ol class="dsteps"><li>세안 후 토너로 피부결을 정돈합니다.</li><li>적당량을 덜어 얼굴 전체에 펴 바릅니다.</li><li>손바닥 온기로 흡수시킵니다. 아침과 저녁에 사용합니다.</li></ol>
+            <p style="margin:20px 0 6px;font-weight:700">함께 쓰는 순서</p>
+            <p style="margin:0;font-size:15.5px;line-height:1.8">부르즈크림과 함께 쓸 때는 리리쥬를 먼저 바르고, <a href="/products/bruise-cream/" style="text-decoration:underline">부르즈크림</a>을 그 위에 덧바릅니다.</p>
+          </div>
+        </div>
       </div>
-      <dl class="info" style="margin-top:0">
-        <div><dt>시험 종류</dt><dd>인체적용시험 (폐쇄첩포 시험)</dd></div>
-        <div><dt>시험기관</dt><dd>㈜더마코스메틱 피부과학연구소</dd></div>
-        <div><dt>시험번호</dt><dd class="en">DrSSL-1-Ko-260318-01</dd></div>
-        <div><dt>시험 기간</dt><dd>2026.03.18 ~ 03.20</dd></div>
-        <div><dt>시험 대상</dt><dd>30명 (만 20~59세)</dd></div>
-        <div><dt>결과</dt><dd><b>자극지수 0.000 · 무자극성</b></dd></div>
-      </dl>
-    </div>
-  </section>
+      <aside class="sn"><p><em>사용할 때의 주의사항</em>사용 중이나 사용 후 직사광선으로 붉은 반점, 부어오름, 가려움 같은 이상 증상이 생기면 전문의와 상담하세요. 상처가 있는 부위에는 사용을 자제하세요. 어린이 손이 닿지 않는 곳에, 직사광선을 피해 보관하세요.</p></aside>
+    </section>
 
-  <section class="sec soft">
-    <div class="wrap split start">
-      <div class="head">
-        <span class="eyebrow">거래처용 제품 정보</span>
-        <h2>유통·수출 담당자를 위한 요약</h2>
-        <p>전성분표와 시험 성적서 사본은 문의 시 제공합니다.</p>
+    <section class="sec2" id="inci">
+      <div class="h">05 · INCI<strong>전성분<br>56종</strong></div>
+      <div class="c"><ol class="inci"><li><span>01</span>정제수</li><li><span>02</span>다이프로필렌글라이콜</li><li><span>03</span>글리세린</li><li><span>04</span>부틸렌글라이콜</li><li><span>05</span>카프릴릴메티콘</li><li><span>06</span>나이아신아마이드</li><li><span>07</span>1,2-헥산다이올</li><li><span>08</span>카프릴릭/카프릭트라이글리세라이드</li><li><span>09</span>베타인</li><li><span>10</span>판테놀</li><li><span>11</span>소듐디엔에이</li><li><span>12</span>세테아릴올리베이트</li><li><span>13</span>C14-22 알코올</li><li><span>14</span>솔비탄올리베이트</li><li><span>15</span>세틸알코올</li><li><span>16</span>알란토인</li><li><span>17</span>암모늄아크릴로일다이메틸타우레이트/브이피코폴리머</li><li><span>18</span>카보머</li><li><span>19</span>트로메타민</li><li><span>20</span>하이드로제네이티드 레시틴</li><li><span>21</span>C12-20 알킬글루코사이드</li><li><span>22</span>알라닌</li><li><span>23</span>스테아릴알코올</li><li><span>24</span>레반</li><li><span>25</span>락토바실러스/석류발효추출물</li><li><span>26</span>에틸헥실글리세린</li><li><span>27</span>토코페릴아세테이트</li><li><span>28</span>아데노신</li><li><span>29</span>아시아티코사이드</li><li><span>30</span>마데카식애씨드</li><li><span>31</span>아시아틱애씨드</li><li><span>32</span>미리스틸알코올</li><li><span>33</span>다이소듐이디티에이</li><li><span>34</span>라우릴알코올</li><li><span>35</span>소듐하이알루로네이트</li><li><span>36</span>아미노부티릭애씨드</li><li><span>37</span>글라이신</li><li><span>38</span>글루타믹애씨드</li><li><span>39</span>알지닌</li><li><span>40</span>사이아노코발아민</li><li><span>41</span>아스파틱애씨드</li><li><span>42</span>자주천인국추출물</li><li><span>43</span>꿀추출물</li><li><span>44</span>하이알루로닉애씨드</li><li><span>45</span>하이드롤라이즈드하이알루로닉애씨드</li><li><span>46</span>하이드롤라이즈드소듐하이알루로네이트</li><li><span>47</span>하이드록시프로필트라이모늄하이알루로네이트</li><li><span>48</span>라이신</li><li><span>49</span>포타슘하이알루로네이트</li><li><span>50</span>세린</li><li><span>51</span>소듐하이알루로네이트크로스폴리머</li><li><span>52</span>트레오닌</li><li><span>53</span>시스테인</li><li><span>54</span>히스티딘</li><li><span>55</span>타이로신</li><li><span>56</span>소듐아세틸레이티드하이알루로네이트</li></ol></div>
+      <aside class="sn"><p><em>법령</em>「화장품법 시행규칙」 제19조, [별표 4]. 1% 이하 성분은 순서와 관계없이 적을 수 있습니다.</p><p><em>라벨</em>제품 라벨의 국문 표기 기준</p></aside>
+    </section>
+
+    <section class="sec2" id="trade">
+      <div class="h">06 · TRADE<strong>거래처용<br>제품 정보</strong></div>
+      <div class="c">
+        <dl class="dl2">
+          <dt>제품명</dt><dd>리리쥬 리페어크림 (Re:reju Repair Cream)</dd>
+          <dt>제품 라인</dt><dd>K-Barrier</dd>
+          <dt>용량</dt><dd>30ml</dd>
+          <dt>포장</dt><dd>10개입 진열 상자</dd>
+          <dt>기능성</dt><dd>미백·주름개선 2중 기능성화장품 (심사 필)</dd>
+          <dt>제조국</dt><dd>대한민국</dd>
+          <dt>제조업자</dt><dd>주식회사 온코스메틱</dd>
+          <dt>책임판매업자</dt><dd>오늘시작</dd>
+          <dt>유통</dt><dd>주식회사 에스앤제이케이</dd>
+          <dt>제공 자료</dt><dd>전성분표, 인체적용시험 성적서, 제품 설명 자료</dd>
+        </dl>
       </div>
-      <dl class="info" style="margin-top:0">
-        <div><dt>제품명</dt><dd>리리쥬 리페어크림</dd></div>
-        <div><dt>영문명</dt><dd class="en">Re:reju Repair Cream</dd></div>
-        <div><dt>제품 라인</dt><dd class="en">K-Barrier</dd></div>
-        <div><dt>제품 유형</dt><dd>크림 (화장품)</dd></div>
-        <div><dt>용량</dt><dd>30ml</dd></div>
-        <div><dt>포장 단위</dt><dd>10개입 진열 상자</dd></div>
-        <div><dt>제조국</dt><dd>대한민국</dd></div>
-        <div><dt>기능성</dt><dd>미백·주름개선 2중 기능성화장품 (심사 필)</dd></div>
-        <div><dt>제조업자</dt><dd>주식회사 온코스메틱 · 대한민국</dd></div>
-        <div><dt>책임판매업자</dt><dd>오늘시작</dd></div>
-        <div><dt>유통</dt><dd>주식회사 에스앤제이케이</dd></div>
-        <div><dt>제공 자료</dt><dd>전성분표, 인체적용시험 성적서, 제품 설명 자료</dd></div>
-      </dl>
-    </div>
-  </section>
+      <aside class="sn"><p><em>주문</em>구성, 공급가, 결제, 배송은 도매몰 이용안내에서 확인합니다.</p><div class="dlbox"><a href="https://snjkmall.com/product/detail.html?product_no=91" target="_blank" rel="noopener">도매몰 ↗</a><a href="/contact/">문의 →</a></div></aside>
+    </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">자주 묻는 질문</span><h2>자주 묻는 질문</h2></div>
-      <div class="faq">
+    <section class="sec2" id="faq">
+      <div class="h">07 · Q&amp;A<strong>자주 묻는 질문</strong></div>
+      <div class="c"><div class="faq">
         <details open><summary>리리쥬 리페어크림은 어떤 제품인가요?</summary><p class="ans">K-Barrier 라인의 크림으로, 미백·주름개선 2중 기능성화장품입니다.</p><p class="detail">PDRN 8,000ppm, TECA 1%, D-판테놀 1%, 나이아신아마이드 2%, 알란토인 0.3%를 담았습니다. 가벼운 유백빛 젤 타입이고, 용량은 30ml입니다.</p><p class="src">출처: 리리쥬 리페어크림 제품 자료(책임판매업자 오늘시작), 리리쥬 리페어크림 제품 라벨</p></details>
         <details><summary>어떤 순서로 바르나요?</summary><p class="ans">세안 후 토너 다음 단계에 바릅니다.</p><p class="detail">적당량을 얼굴 전체에 펴 바르고 손바닥 온기로 흡수시킵니다. 아침과 저녁에 사용합니다. 부르즈크림과 함께 쓸 때는 리리쥬 리페어크림을 먼저 바르고, 부르즈크림을 그 위에 덧바릅니다.</p><p class="src">출처: 리리쥬 리페어크림 제품 자료(책임판매업자 오늘시작)</p></details>
         <details><summary>PDRN 8,000ppm은 어느 정도 양인가요?</summary><p class="ans">완제품 전체의 0.8%에 해당합니다.</p><p class="detail">ppm은 100만분의 1을 뜻하는 단위입니다. 제품 100g에 PDRN이 0.8g 들어 있는 셈입니다.</p><p class="src">출처: 리리쥬 리페어크림 제품 자료(책임판매업자 오늘시작)</p></details>
@@ -329,9 +374,9 @@
         <details><summary>병원이나 약국에서 취급할 수 있나요?</summary><p class="ans">병원·의원, 약국, 온라인·오프라인 매장 공급을 상담합니다.</p><p class="detail">국내 유통 안내 페이지에서 제공 자료와 진행 순서를 확인하고 문의해 주세요.</p></details>
         <details><summary>해외 수출 문의는 어떻게 하나요?</summary><p class="ans">문의 메뉴의 문의 폼에서 문의 유형을 해외 수출·수입으로 선택해 주세요.</p></details>
       </div>
-      <p class="note">소개된 제품은 화장품이며, 질병의 치료나 예방을 목적으로 하지 않습니다.</p>
-    </div>
-  </section>
+</div>
+    </section>
+  </div>
 
   <section class="sec contact">
     <div class="wrap">
@@ -339,8 +384,6 @@
       <div class="btns" style="margin-top:0"><a class="btn" href="/contact/">문의하기 →</a><a class="btn ghost" href="https://pf.kakao.com/_fgMsxj/chat" target="_blank" rel="noopener">카카오톡 상담 ↗</a></div>
     </div>
   </section>
-
-</div>
 </main>
 
 <footer>

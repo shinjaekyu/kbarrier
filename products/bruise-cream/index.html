@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
 {
@@ -166,145 +166,199 @@
   </div>
 </header>
 
-<main id="top">
-<div class="view on" id="bruise-cream">
-
-  <section class="hero">
-    <div class="wrap split">
+<main id="top" class="ds">
+<style>
+.ds{--mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;background:#fff}
+.ds .w{max-width:1120px;margin:0 auto;padding:0 var(--gutter,22px)}
+.ds-band{background:var(--ink);color:#fff;padding:clamp(36px,5vw,60px) 0 0}
+.ds-band .lab{font:500 12px/1 var(--mono);letter-spacing:.12em;color:#9FB8BA;text-transform:uppercase}
+.ds-band h1{font:800 clamp(48px,7vw,88px)/1 var(--font-en);letter-spacing:-.03em;margin:14px 0 8px;color:#fff}
+.ds-band .sub{color:#C9D3D6;font-size:17px;margin:0 0 28px}
+.ds-band .line{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12.5px/1.6 var(--mono);color:#9FB8BA;padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line);margin-top:-1px}
+@media(min-width:860px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tiles div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 20px 18px;background:#fff}
+.tiles small{display:block;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--gray);text-transform:uppercase}
+.tiles b{display:block;font:700 clamp(22px,2.6vw,30px)/1.2 var(--font-en);margin-top:10px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tiles span{display:block;font-size:13px;color:var(--gray);margin-top:6px}
+.ds-body{padding:56px 0 72px}
+.sec2{display:grid;grid-template-columns:1fr;gap:6px 48px;padding:30px 0;border-top:1px solid var(--line)}
+@media(min-width:980px){.sec2{grid-template-columns:160px minmax(0,1fr) 240px}}
+.sec2 .h{font:600 12px/1.5 var(--mono);color:var(--accent);letter-spacing:.06em}
+.sec2 .h strong{display:block;font:700 19px/1.4 var(--font-kr);color:var(--ink);letter-spacing:0;margin-top:4px}
+.sec2 .c{font-size:16.5px;line-height:1.85;color:var(--ink)}
+.sec2 .c p{margin:0 0 14px}
+.sec2 .sn{font-size:12.5px;line-height:1.6;color:var(--gray);border-left:2px solid var(--accent-soft,#DCE9E9);padding-left:12px;align-self:start}
+.sec2 .sn p{margin:0 0 10px}
+.sec2 .sn em{font-style:normal;font:600 10.5px/1 var(--mono);color:var(--accent);display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+.dl2{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--ink);font-size:15px}
+.dl2 dt,.dl2 dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+.dl2 dt{color:var(--gray);font:500 12.5px/1.9 var(--mono)}
+.dl2 dd{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.dl2{grid-template-columns:110px 1fr}}
+.qa2 .q{font-weight:700;margin:18px 0 4px}.qa2 .q span{font:700 12px var(--mono);color:var(--accent);margin-right:8px}
+.qa2 .a{margin:0 0 4px}
+.refs2{margin:0;padding-left:22px;font-size:14px;line-height:1.7}
+.refs2 li{margin-bottom:8px}.refs2 a{color:var(--accent);word-break:break-all}
+.hist2{font:500 13px/1.9 var(--mono);color:var(--gray);margin:0;padding:0;list-style:none}
+.hist2 b{color:var(--ink);font-family:var(--font-kr);font-weight:500;margin-left:10px}
+.dlbox{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.dlbox a{font:600 13px/1 var(--mono);border:1px solid var(--ink);padding:10px 14px;border-radius:2px;color:var(--ink)}
+.note2{font-size:13.5px;color:var(--gray)}
+</style>
+<style>
+.ds-band .grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:end}
+@media(min-width:900px){.ds-band .grid{grid-template-columns:1.25fr .75fr}}
+.ds-band .pimg{background:#fff;border-radius:6px 6px 0 0;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ds-band .pimg img{width:86%;height:86%;object-fit:contain}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 28px}
+.acts a{font:600 14px/1 var(--font-kr);padding:13px 16px;border-radius:2px;border:1px solid rgba(255,255,255,.35);color:#fff}
+.acts a.pri{background:#fff;color:var(--ink);border-color:#fff}
+.tbl2{width:100%;border-collapse:collapse;font-size:15px;border-top:1px solid var(--ink)}
+.tbl2 th,.tbl2 td{text-align:left;vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--line)}
+.tbl2 thead th{font:500 12px/1.4 var(--mono);color:var(--gray);text-transform:uppercase;letter-spacing:.04em}
+.tbl2 td.n{font:600 15px/1.5 var(--font-en);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent)}
+.tbl2 tbody th{font-weight:700;white-space:nowrap}
+.intent{display:grid;gap:22px}
+.intent h4{margin:0 0 6px;font-size:17px}.intent h4 small{font:600 11.5px var(--mono);color:var(--accent);margin-right:8px;letter-spacing:.04em}
+.intent p{margin:0 0 6px;font-size:15.5px;line-height:1.8}
+.figs{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+@media(min-width:640px){.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.figs figure{margin:0}.figs .box{background:#fff;border:1px solid var(--line);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.figs img{width:100%;height:100%;object-fit:cover;display:block}.figs .box img.fit{object-fit:contain;height:auto}
+.figs figcaption{font-size:13px;color:var(--gray);margin-top:8px;line-height:1.6}
+.dsteps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dsteps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;font-size:15.5px}
+.dsteps li:before{content:counter(s,decimal-leading-zero);font:600 13px/1.7 var(--mono);color:var(--accent)}
+.inci{columns:2 220px;column-gap:28px;list-style:none;padding:0;margin:0;font-size:14px;line-height:1.55}
+.inci li{break-inside:avoid;padding:4px 0;border-bottom:1px dotted var(--line)}
+.inci li span{font:500 11px var(--mono);color:var(--gray);margin-right:8px}
+.ds .faq details{border-bottom:1px solid var(--line)}
+</style>
+  <section class="ds-band">
+    <div class="w grid">
       <div>
-        <span class="eyebrow">제품 · K-Barrier</span>
-        <h1>부르즈크림</h1>
-        <p><span lang="en">Bruise Cream</span> · 보습감을 더하는 크림</p>
-        <ul class="chips" style="margin-bottom:30px"><li>해조류 유래 원료 5종</li><li>알로에베라잎즙</li><li>50ml / 125ml</li></ul>
-        <div class="btns">
-          <a class="btn accent" href="/contact/">유통·수출 문의</a><a class="btn ghost" href="/contact/?type=sample">사업자 샘플 신청</a>
-          <a class="btn ghost" href="https://snjkmall.com/product/detail.html?product_no=92" target="_blank" rel="noopener">50ml 도매몰 주문 ↗</a><a class="btn ghost" href="https://snjkmall.com/product/detail.html?product_no=96" target="_blank" rel="noopener">125ml 도매몰 주문 ↗</a>
-          <a class="btn ghost" href="/products/">제품 목록</a>
+        <span class="lab">SNJK Product Data · K-Barrier</span>
+        <h1 style="font-family:var(--font-kr);font-size:clamp(40px,5.4vw,68px);letter-spacing:-.03em">부르즈크림</h1>
+        <p class="sub"><span lang="en">Bruise Cream</span> · 50ml 튜브 / 125ml 용기 · 리치한 크림 · 미백·주름개선 2중 기능성화장품</p>
+        <div class="acts">
+          <a class="pri" href="https://snjkmall.com/product/detail.html?product_no=92" target="_blank" rel="noopener">50ml 도매몰 주문 ↗</a>
+          <a class="pri" href="https://snjkmall.com/product/detail.html?product_no=96" target="_blank" rel="noopener">125ml 도매몰 주문 ↗</a>
+          <a href="/contact/?type=sample">사업자 샘플 신청</a>
+          <a href="/contact/">유통·수출 문의</a>
         </div>
       </div>
-      <div class="slot photo" style="aspect-ratio:1/1"><img src="/images/bruise-pair.jpg" alt="부르즈크림 50ml 튜브와 125ml 용기 제품 사진"></div>
+      <div class="pimg"><img src="/images/bruise-pair.jpg" alt="부르즈크림 50ml 튜브와 125ml 용기"></div>
     </div>
+    <div class="w"><div class="line"><span>시험번호 DrSSL-1-Ko-260318-02</span><span>제조 제이엠비코스라인 주식회사</span><span>책임판매 오늘시작</span><span>유통 주식회사 에스앤제이케이</span></div></div>
   </section>
-
-  <section class="sec diff">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">제품 차별점</span><h2>부르즈크림은 무엇이 다른가요?</h2><p>확인된 자료를 기준으로 여섯 가지를 정리했습니다.</p></div>
-      <ul class="difflist">
-        <li><b class="fig">5종</b><strong>해조류 유래 원료</strong><span>모자반추출물, 다시마추출물, 톳추출물, 김추출물과 알진, 다섯 가지 해조류 유래 원료를 담았습니다.</span></li>
-        <li><b class="fig">2중</b><strong>미백·주름개선 기능성화장품</strong><span>나이아신아마이드와 아데노신을 담은 미백·주름개선 2중 기능성화장품입니다.</span></li>
-        <li><b class="fig">0.000</b><strong>피부 자극 시험 무자극성</strong><span>성인 30명을 대상으로 한 인체적용시험(폐쇄첩포)에서 자극지수 0.000, 무자극성으로 판정받았습니다.</span></li>
-        <li><b class="fig">무향</b><strong>향료를 넣지 않은 제품</strong><span>전성분표에 향료가 없는 무향 제품입니다.</span></li>
-        <li><b class="fig">2가지</b><strong>50ml 튜브와 125ml 용기</strong><span>용도에 맞게 고를 수 있도록 두 가지 용량으로 나옵니다.</span></li>
-        <li><b class="fig">50종</b><strong>전성분 전체 공개</strong><span>전성분 50종을 이 페이지에 모두 적었습니다. 거래 상담 시 전성분표를 제공합니다.</span></li>
-      </ul>
-      <p class="note">시험기관 ㈜더마코스메틱 피부과학연구소, 시험 기간 2026.03.18~03.20. 피부 반응은 개인에 따라 다를 수 있습니다.</p>
+  <div class="w">
+    <div class="tiles">
+      <div><small>자극지수</small><b>0.000</b><span>인체적용시험 30명 · 무자극성</span></div>
+      <div><small>전성분 2번째</small><b>알로에</b><span>알로에베라잎즙 · 정제수 다음</span></div>
+      <div><small>해조류 유래 원료</small><b>5종</b><span>모자반·다시마·톳·김 추출물, 알진</span></div>
+      <div><small>전성분</small><b>50종</b><span>모두 공개 · 향료 없음</span></div>
     </div>
-  </section>
+  </div>
 
-  <section class="sec soft">
-    <div class="wrap split start">
-      <div class="head"><span class="eyebrow">제품 개요</span><h2>어떤 제품인가요</h2></div>
-      <p style="font-size:clamp(17px,1.5vw,20px);max-width:32em">부르즈크림은 K-Barrier 라인의 크림입니다. 해조류 유래 원료 5종과 알로에베라잎즙을 담았고, 50ml와 125ml 두 가지 용량으로 나옵니다. 무향 제품이며, 미백·주름개선 2중 기능성화장품입니다.</p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">주요 원료</span><h2>무엇이 들어 있나요</h2></div>
-      <div class="scroll">
-        <table class="tbl">
-          <thead><tr><th scope="col">원료</th><th scope="col">완제품 함량</th><th scope="col">원료 설명</th></tr></thead>
+  <div class="w ds-body">
+    <section class="sec2" id="formula">
+      <div class="h">01 · FORMULA<strong>무엇이<br>들어 있나요</strong></div>
+      <div class="c">
+        <table class="tbl2">
+          <thead><tr><th>원료</th><th>전성분 순서</th><th>원료 설명</th></tr></thead>
           <tbody>
-            <tr><th scope="row">해조류 유래 원료 5종</th><td class="num">미공개</td><td>모자반, 다시마, 톳, 김 추출물과 해조류에서 얻는 알진, 다섯 가지입니다.</td></tr>
-            <tr><th scope="row">알로에베라잎즙</th><td class="num">미공개</td><td>알로에 베라의 잎에서 얻은 즙입니다.</td></tr>
-            <tr><th scope="row">아르니카</th><td class="num">미공개</td><td>국화과 식물인 아르니카 몬타나에서 얻은 원료입니다.</td></tr>
-            <tr><th scope="row">병풀추출물</th><td class="num">미공개</td><td>미나리과 식물인 병풀에서 얻은 추출물입니다.</td></tr>
-            <tr><th scope="row">나이아신아마이드</th><td class="num">미공개</td><td>비타민 B3의 한 형태로, 식약처가 고시한 미백 기능성 원료입니다.</td></tr>
-            <tr><th scope="row">아데노신</th><td class="num">미공개</td><td>식약처가 고시한 주름개선 기능성 원료입니다.</td></tr>
+            <tr><th><a href="/products/ingredients/aloe-vera-leaf-juice/" style="text-decoration:underline">알로에베라잎즙</a></th><td class="n">2번째</td><td>알로에 베라의 잎에서 얻은 즙. 정제수 다음으로 많이 든 원료</td></tr>
+            <tr><th><a href="/products/ingredients/seaweed/" style="text-decoration:underline">해조류 유래 5종</a></th><td class="n">30·34·36·47·48</td><td>모자반, 다시마, 톳, 김 추출물과 해조류에서 얻는 알진</td></tr>
+            <tr><th><a href="/products/ingredients/arnica/" style="text-decoration:underline">아르니카</a></th><td class="n">18번째</td><td>국화과 식물 아르니카 몬타나의 꽃에서 얻은 추출물</td></tr>
+            <tr><th><a href="/products/ingredients/centella/" style="text-decoration:underline">병풀추출물</a></th><td class="n">21번째</td><td>병풀에서 얻은 추출물</td></tr>
+            <tr><th><a href="/products/ingredients/niacinamide/" style="text-decoration:underline">나이아신아마이드</a></th><td class="n">19번째</td><td>식약처 고시 미백 기능성 원료</td></tr>
+            <tr><th><a href="/products/ingredients/adenosine/" style="text-decoration:underline">아데노신</a></th><td class="n">32번째</td><td>식약처 고시 주름개선 기능성 원료</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">원료 설명은 원료 자체에 대한 정보이며, 완제품의 효능을 뜻하지 않습니다.</p>
-    </div>
-  </section>
+      <aside class="sn"><p><em>함량</em>부르즈크림은 원료별 함량을 공개하지 않습니다. 대신 전성분표 순서를 적었습니다.</p><p><em>법령</em>전성분은 많이 든 원료부터 적습니다. 1% 이하 성분은 순서와 관계없이 적을 수 있습니다. 「화장품법 시행규칙」 [별표 4]</p><p><em>주의</em>원료 설명은 원료 자체에 대한 정보이며, 완제품의 효능을 뜻하지 않습니다.</p></aside>
+    </section>
 
-  <section class="sec soft" id="why">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">기획 의도</span><h2>이 원료를 넣은 이유</h2><p>K-Barrier는 더마코스메틱을 지향하는 홈케어 라인입니다. 원료를 먼저 정하고 처방을 짰으며, 공개할 수 있는 함량은 숫자로 밝혔습니다. 아래는 원료마다 고른 기준과 확인된 성질입니다.</p></div>
-      <div class="deep">
-        <article><span class="no">01 · 전성분 두 번째</span><h3>알로에베라잎즙</h3>
-          <p><b>원료의 성질</b> 알로에 베라(Aloe barbadensis)의 잎에서 얻은 즙입니다. 배합 목적은 피부컨디셔닝제입니다.</p>
-          <p><b>넣은 이유</b> 여러 알로에 원료 가운데 알로에 베라의 잎즙을 골라, 정제수 다음으로 많이 넣었습니다. 전성분표에서 두 번째로 적힙니다. <a href="/products/ingredients/aloe-vera-leaf-juice/" style="text-decoration:underline">원료 자세히 보기</a></p></article>
-        <article><span class="no">02 · 부르즈크림만의 구성</span><h3>해조류 유래 원료 5종</h3>
-          <p><b>원료의 성질</b> 모자반·톳·김 추출물은 피부컨디셔닝제, 다시마추출물은 착향제, 알진은 결합제·점증제로 성분사전에 올라 있습니다. 원료마다 배합 목적이 다릅니다.</p>
-          <p><b>넣은 이유</b> 해조류에서 얻은 원료 다섯 가지를 한 제품에 함께 담았습니다. <a href="/products/ingredients/seaweed/" style="text-decoration:underline">원료 자세히 보기</a></p></article>
-        <article><span class="no">03 · 라인 공통 원료</span><h3>아르니카몬타나꽃추출물</h3>
-          <p><b>원료의 성질</b> 국화과 식물인 아르니카 몬타나(Arnica montana)의 꽃에서 얻은 추출물입니다. 배합 목적은 착향제와 피부컨디셔닝제입니다.</p>
-          <p><b>넣은 이유</b> 카니카 리커버리 에센스 미스트와 함께 쓰는 K-Barrier 라인의 공통 원료입니다. 부르즈크림의 함량은 공개하지 않습니다. <a href="/products/ingredients/arnica/" style="text-decoration:underline">원료 자세히 보기</a></p></article>
-        <article><span class="no">04 · 기능성 원료</span><h3>나이아신아마이드 · 아데노신</h3>
-          <p><b>원료의 성질</b> 식약처 고시에 미백(나이아신아마이드)과 주름개선(아데노신) 기능성 원료로 올라 있는 성분입니다.</p>
-          <p><b>넣은 이유</b> 미백·주름개선 2중 기능성화장품으로 만들기 위해 넣었습니다. 기능성 표현은 식약처 심사·보고를 마친 범위 안에서만 씁니다. <a href="/products/ingredients/adenosine/" style="text-decoration:underline">원료 자세히 보기</a></p></article>
+    <section class="sec2" id="why">
+      <div class="h">02 · INTENT<strong>이 원료를<br>넣은 이유</strong></div>
+      <div class="c intent">
+        <div><h4><small>01</small>알로에베라잎즙 · 전성분 두 번째</h4><p>여러 알로에 원료 가운데 알로에 베라의 잎즙을 골라, 정제수 다음으로 많이 넣었습니다. 배합 목적은 피부컨디셔닝제입니다.</p></div>
+        <div><h4><small>02</small>해조류 유래 원료 5종</h4><p>해조류에서 얻은 원료 다섯 가지를 한 제품에 함께 담았습니다. 모자반·톳·김 추출물은 피부컨디셔닝제, 다시마추출물은 착향제, 알진은 결합제·점증제로 원료마다 배합 목적이 다릅니다.</p></div>
+        <div><h4><small>03</small>아르니카몬타나꽃추출물</h4><p>카니카 리커버리 에센스 미스트에도 들어간 원료입니다. 배합 목적은 착향제와 피부컨디셔닝제이며, 부르즈크림의 함량은 공개하지 않습니다.</p></div>
+        <div><h4><small>04</small>나이아신아마이드 · 아데노신</h4><p>미백·주름개선 2중 기능성화장품으로 만들기 위해 넣었습니다. 기능성 표현은 식약처 심사·보고를 마친 범위 안에서만 씁니다.</p></div>
       </div>
-      <p class="note">원료의 성질은 원료 자체에 대한 정보이며, 완제품의 효능을 뜻하지 않습니다. 배합 목적은 대한화장품협회 화장품 성분사전 기준입니다.</p>
-    </div>
-  </section>
+      <aside class="sn"><p><em>성분사전</em>배합 목적 기준</p></aside>
+    </section>
 
-  <section class="sec soft">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">제형 · 사용 방법 · 전성분</span><h2>사용 정보</h2></div>
-      <div class="blocks">
-        <div class="block"><h3>제형과 사용감</h3><p>무향 크림입니다.</p></div>
-        <div class="block"><h3>사용 방법</h3><p>적당량을 덜어 피부에 골고루 펴 바릅니다.</p></div>
-        <div class="block" style="grid-column:1/-1"><h3>사용할 때의 주의사항</h3><p>사용 중이나 사용 후 직사광선으로 붉은 반점, 부어오름, 가려움 같은 이상 증상이 생기면 전문의와 상담하세요. 상처가 있는 부위에는 사용을 자제하세요. 어린이 손이 닿지 않는 곳에, 직사광선을 피해 보관하세요.</p></div>
-        <div class="block" style="grid-column:1/-1"><h3>전성분</h3><p style="line-height:1.8">정제수, 알로에베라잎즙, 메틸프로판다이올, 글리세린, 카프릴릭/카프릭트라이글리세라이드, 올리브오일, 사이클로펜타실록세인, 해바라기씨오일, 세테아릴알코올, 소듐하이알루로네이트, 비즈왁스, 글리세릴스테아레이트, 글리세릴스테아레이트에스이, 동백나무꽃수, 하이드롤라이즈드콜라겐, 시어버터, 빙하수, 아르니카몬타나꽃추출물, 나이아신아마이드, 양까막까치밥나무열매추출물, 병풀추출물, 메나다이온, 1,2-헥산다이올, 다이메틸설폰, 알지닌, 다이메티콘, 세테아릴글루코사이드, 판테놀, 하이드로제네이티드레시틴, 모자반추출물, 세테아릴올리베이트, 아데노신, 알란토인, 다시마추출물, 마그네슘아스코빌포스페이트, 톳추출물, 카프릴릴글라이콜, 에리스리톨, 레몬추출물, 글리세릴폴리아크릴레이트, 솔비탄올리베이트, 녹두추출물, 솔비탄스테아레이트, 다이포타슘글리시리제이트, 잔탄검, 카보머, 김추출물, 알진, 토코페릴아세테이트, 다이소듐이디티에이</p></div>
+    <section class="sec2" id="evidence">
+      <div class="h">03 · EVIDENCE<strong>피부 자극 시험과<br>상자 표기</strong></div>
+      <div class="c">
+        <dl class="dl2">
+          <dt>시험 종류</dt><dd>인체적용시험 (폐쇄첩포 시험)</dd>
+          <dt>시험기관</dt><dd>㈜더마코스메틱 피부과학연구소</dd>
+          <dt>시험번호</dt><dd>DrSSL-1-Ko-260318-02</dd>
+          <dt>시험 기간</dt><dd>2026.03.18 ~ 03.20</dd>
+          <dt>시험 대상</dt><dd>30명 (만 20~59세, 평균 47.7세), 전원 완료</dd>
+          <dt>판정 기준</dt><dd>Frosch &amp; Kligman, CTFA</dd>
+          <dt>보고일</dt><dd>2026.03.25</dd>
+          <dt>결과</dt><dd><b>자극지수 0.000 · 무자극성</b></dd>
+        </dl>
+        <div class="figs" style="grid-template-columns:1fr">
+          <figure><div class="box" style="aspect-ratio:auto;padding:16px"><img class="fit" src="/images/bruise-box-side.jpg" alt="부르즈크림 상자 옆면의 사용방법, 용법용량, 효능성분 표기"></div><figcaption>상자 옆면 표기. 사용방법, 용법용량, 효능성분(나이아신아마이드, 아데노신).</figcaption></figure>
+          
+        </div>
       </div>
-    </div>
-  </section>
+      <aside class="sn"><p><em>성적서</em>시험 성적서 사본은 거래 상담 시 제공합니다.</p><p><em>주의</em>모든 사람에게 자극이 없다는 뜻은 아닙니다. 피부 반응은 개인에 따라 다를 수 있습니다.</p><div class="dlbox"><a href="/contact/?type=sample">샘플 신청 →</a></div></aside>
+    </section>
 
-  <section class="sec">
-    <div class="wrap split start">
-      <div class="head">
-        <span class="eyebrow">시험 결과</span>
-        <h2>피부 자극 시험<br>무자극성 판정</h2>
-        <p>피부 반응은 개인에 따라 다를 수 있습니다.</p>
+    <section class="sec2" id="use">
+      <div class="h">04 · TEXTURE &amp; USE<strong>제형과<br>사용 방법</strong></div>
+      <div class="c">
+        <div class="figs" style="margin-top:0">
+          <figure><div class="box"><img src="/images/bruise-texture-125.jpg" alt="125ml 용기에 담긴 부르즈크림의 리치한 크림 제형"></div><figcaption>125ml 용기에 담긴 크림 제형.</figcaption></figure>
+          <div>
+            <p style="margin:0 0 10px;font-weight:700">사용 방법</p>
+            <ol class="dsteps"><li>적당량을 덜어 피부에 골고루 펴 바릅니다.</li><li>아침과 저녁, 스킨케어 마지막 단계에 사용합니다.</li></ol>
+            <p style="margin:20px 0 6px;font-weight:700">함께 쓰는 순서</p>
+            <p style="margin:0;font-size:15.5px;line-height:1.8"><a href="/products/rereju-repair-cream/" style="text-decoration:underline">리리쥬 리페어크림</a>을 먼저 바르고, 부르즈크림을 그 위에 덧바릅니다.</p>
+            <p style="margin:20px 0 6px;font-weight:700">용량</p>
+            <p style="margin:0;font-size:15.5px;line-height:1.8">50ml 튜브와 125ml 용기. 전성분은 같고 용량과 용기만 다릅니다.</p>
+            <p style="margin:20px 0 6px;font-weight:700">향</p>
+            <p style="margin:0;font-size:15.5px;line-height:1.8">향료를 넣지 않았습니다. 원료 고유의 냄새는 날 수 있습니다.</p>
+          </div>
+        </div>
       </div>
-      <dl class="info" style="margin-top:0">
-        <div><dt>시험 종류</dt><dd>인체적용시험 (폐쇄첩포 시험)</dd></div>
-        <div><dt>시험기관</dt><dd>㈜더마코스메틱 피부과학연구소</dd></div>
-        <div><dt>시험번호</dt><dd class="en">DrSSL-1-Ko-260318-02</dd></div>
-        <div><dt>시험 기간</dt><dd>2026.03.18 ~ 03.20</dd></div>
-        <div><dt>시험 대상</dt><dd>30명 (만 20~59세)</dd></div>
-        <div><dt>결과</dt><dd><b>자극지수 0.000 · 무자극성</b></dd></div>
-      </dl>
-    </div>
-  </section>
+      <aside class="sn"><p><em>라벨</em>사용 방법은 상자 표기 기준입니다.</p><p><em>사용할 때의 주의사항</em>사용 중이나 사용 후 직사광선으로 붉은 반점, 부어오름, 가려움 같은 이상 증상이 생기면 전문의와 상담하세요. 상처가 있는 부위에는 사용을 자제하세요. 어린이 손이 닿지 않는 곳에, 직사광선을 피해 보관하세요.</p></aside>
+    </section>
 
-  <section class="sec soft">
-    <div class="wrap split start">
-      <div class="head">
-        <span class="eyebrow">거래처용 제품 정보</span>
-        <h2>유통·수출 담당자를 위한 요약</h2>
-        <p>전성분표와 시험 성적서 사본은 문의 시 제공합니다.</p>
+    <section class="sec2" id="inci">
+      <div class="h">05 · INCI<strong>전성분<br>50종</strong></div>
+      <div class="c"><ol class="inci"><li><span>01</span>정제수</li><li><span>02</span>알로에베라잎즙</li><li><span>03</span>메틸프로판다이올</li><li><span>04</span>글리세린</li><li><span>05</span>카프릴릭/카프릭트라이글리세라이드</li><li><span>06</span>올리브오일</li><li><span>07</span>사이클로펜타실록세인</li><li><span>08</span>해바라기씨오일</li><li><span>09</span>세테아릴알코올</li><li><span>10</span>소듐하이알루로네이트</li><li><span>11</span>비즈왁스</li><li><span>12</span>글리세릴스테아레이트</li><li><span>13</span>글리세릴스테아레이트에스이</li><li><span>14</span>동백나무꽃수</li><li><span>15</span>하이드롤라이즈드콜라겐</li><li><span>16</span>시어버터</li><li><span>17</span>빙하수</li><li><span>18</span>아르니카몬타나꽃추출물</li><li><span>19</span>나이아신아마이드</li><li><span>20</span>양까막까치밥나무열매추출물</li><li><span>21</span>병풀추출물</li><li><span>22</span>메나다이온</li><li><span>23</span>1,2-헥산다이올</li><li><span>24</span>다이메틸설폰</li><li><span>25</span>알지닌</li><li><span>26</span>다이메티콘</li><li><span>27</span>세테아릴글루코사이드</li><li><span>28</span>판테놀</li><li><span>29</span>하이드로제네이티드레시틴</li><li><span>30</span>모자반추출물</li><li><span>31</span>세테아릴올리베이트</li><li><span>32</span>아데노신</li><li><span>33</span>알란토인</li><li><span>34</span>다시마추출물</li><li><span>35</span>마그네슘아스코빌포스페이트</li><li><span>36</span>톳추출물</li><li><span>37</span>카프릴릴글라이콜</li><li><span>38</span>에리스리톨</li><li><span>39</span>레몬추출물</li><li><span>40</span>글리세릴폴리아크릴레이트</li><li><span>41</span>솔비탄올리베이트</li><li><span>42</span>녹두추출물</li><li><span>43</span>솔비탄스테아레이트</li><li><span>44</span>다이포타슘글리시리제이트</li><li><span>45</span>잔탄검</li><li><span>46</span>카보머</li><li><span>47</span>김추출물</li><li><span>48</span>알진</li><li><span>49</span>토코페릴아세테이트</li><li><span>50</span>다이소듐이디티에이</li></ol></div>
+      <aside class="sn"><p><em>법령</em>「화장품법 시행규칙」 제19조, [별표 4]</p><p><em>라벨</em>제품 라벨의 국문 표기 기준</p></aside>
+    </section>
+
+    <section class="sec2" id="trade">
+      <div class="h">06 · TRADE<strong>거래처용<br>제품 정보</strong></div>
+      <div class="c">
+        <dl class="dl2">
+          <dt>제품명</dt><dd>부르즈크림 (Bruise Cream)</dd>
+          <dt>제품 라인</dt><dd>K-Barrier</dd>
+          <dt>용량</dt><dd>50ml 튜브 / 125ml 용기 (전성분 동일)</dd>
+          <dt>기능성</dt><dd>미백·주름개선 2중 기능성화장품 (나이아신아마이드, 아데노신)</dd>
+          <dt>제조국</dt><dd>대한민국</dd>
+          <dt>제조업자</dt><dd>제이엠비코스라인 주식회사</dd>
+          <dt>책임판매업자</dt><dd>오늘시작</dd>
+          <dt>유통</dt><dd>주식회사 에스앤제이케이</dd>
+          <dt>제공 자료</dt><dd>전성분표, 인체적용시험 성적서, 제품 설명 자료</dd>
+        </dl>
       </div>
-      <dl class="info" style="margin-top:0">
-        <div><dt>제품명</dt><dd>부르즈크림</dd></div>
-        <div><dt>영문명</dt><dd class="en">Bruise Cream</dd></div>
-        <div><dt>제품 라인</dt><dd class="en">K-Barrier</dd></div>
-        <div><dt>제품 유형</dt><dd>크림 (화장품)</dd></div>
-        <div><dt>용량</dt><dd>50ml / 125ml</dd></div>
-        <div><dt>기능성</dt><dd>미백·주름개선 2중 기능성화장품 (나이아신아마이드, 아데노신)</dd></div>
-        <div><dt>제조업자</dt><dd>제이엠비코스라인 주식회사</dd></div>
-        <div><dt>책임판매업자</dt><dd>오늘시작</dd></div>
-        <div><dt>유통</dt><dd>주식회사 에스앤제이케이</dd></div>
-        <div><dt>제공 자료</dt><dd>전성분표, 인체적용시험 성적서, 제품 설명 자료</dd></div>
-      </dl>
-    </div>
-  </section>
+      <aside class="sn"><p><em>주문</em>구성, 공급가, 결제, 배송은 도매몰 이용안내에서 확인합니다.</p><div class="dlbox"><a href="https://snjkmall.com/product/detail.html?product_no=92" target="_blank" rel="noopener">50ml ↗</a><a href="https://snjkmall.com/product/detail.html?product_no=96" target="_blank" rel="noopener">125ml ↗</a></div></aside>
+    </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="head"><span class="eyebrow">자주 묻는 질문</span><h2>자주 묻는 질문</h2></div>
-      <div class="faq">
+    <section class="sec2" id="faq">
+      <div class="h">07 · Q&amp;A<strong>자주 묻는 질문</strong></div>
+      <div class="c"><div class="faq">
         <details open><summary>부르즈크림은 어떤 제품인가요?</summary><p class="ans">K-Barrier 라인의 크림으로, 미백·주름개선 2중 기능성화장품입니다.</p><p class="detail">해조류 유래 원료 5종과 알로에베라잎즙을 담은 무향 크림입니다. 50ml 튜브와 125ml 용기, 두 가지 용량으로 나옵니다.</p><p class="src">출처: 부르즈크림 제품 라벨</p></details>
         <details><summary>어떻게 바르나요?</summary><p class="ans">적당량을 덜어 피부에 골고루 펴 바릅니다.</p><p class="detail">리리쥬 리페어크림과 함께 쓸 때는 리리쥬 리페어크림을 먼저 바르고, 부르즈크림을 그 위에 덧바릅니다.</p><p class="src">출처: 부르즈크림 제품 라벨, 부르즈크림 제품 자료(책임판매업자 오늘시작)</p></details>
         <details><summary>용량은 몇 가지인가요?</summary><p class="ans">50ml와 125ml 두 가지입니다.</p><p class="detail">50ml는 튜브, 125ml는 용기에 담겨 있습니다.</p><p class="src">출처: 부르즈크림 제품 라벨</p></details>
@@ -315,9 +369,9 @@
         <details><summary>누가 만들고 판매하나요?</summary><p class="ans">제조업자는 제이엠비코스라인 주식회사, 책임판매업자는 오늘시작입니다.</p><p class="detail">유통은 주식회사 에스앤제이케이(SNJK)가 맡고 있습니다.</p><p class="src">출처: 부르즈크림 제품 라벨</p></details>
         <details><summary>병원이나 약국에서 취급할 수 있나요?</summary><p class="ans">병원·의원, 약국, 온라인·오프라인 매장 공급을 상담합니다.</p><p class="detail">국내 유통 안내 페이지에서 제공 자료와 진행 순서를 확인하고 문의해 주세요.</p></details>
       </div>
-      <p class="note">소개된 제품은 화장품이며, 질병의 치료나 예방을 목적으로 하지 않습니다.</p>
-    </div>
-  </section>
+</div>
+    </section>
+  </div>
 
   <section class="sec contact">
     <div class="wrap">
@@ -325,8 +379,6 @@
       <div class="btns" style="margin-top:0"><a class="btn" href="/contact/">문의하기 →</a><a class="btn ghost" href="https://pf.kakao.com/_fgMsxj/chat" target="_blank" rel="noopener">카카오톡 상담 ↗</a></div>
     </div>
   </section>
-
-</div>
 </main>
 
 <footer>
