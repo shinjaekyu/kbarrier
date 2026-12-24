@@ -1,0 +1,76 @@
+/* Theme C: datasheet. White surfaces, ink bands, mono labels, square corners.
+   Loaded after site.css on every page so the whole site matches the product datasheets. */
+:root{
+  --page:#FFFFFF;--sand:#F5F6F6;--sand-deep:#E3E6E7;--line:#E3E6E7;--accent-soft:#EEF3F3;
+  --radius:4px;--box:6px;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --band-sub:#B9C4CA;--band-label:#8FCFCB;
+}
+body{background:#fff}
+h1,h2,h3{letter-spacing:-.02em}
+
+/* labels */
+.eyebrow,.m-eyebrow{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+
+/* buttons and chips: square corners */
+.btn,.m-btn,.tabs,.tabs button{border-radius:4px}
+.chips li,.prod li,.m-tags span,.m-chips a,.m-chips span,.filters span,.tag{border-radius:3px}
+.m-num{border-radius:4px;font-family:var(--mono);font-size:15px;width:40px;height:40px}
+
+/* sub-page hero becomes an ink band */
+.hero{background:var(--ink);color:#fff;padding:clamp(44px,6vw,84px) 0 clamp(44px,6vw,76px)}
+.hero h1{color:#fff}
+.hero p{color:var(--band-sub)}
+.hero .eyebrow{color:var(--band-label)}
+.hero .block{background:#1C2B36;border-color:#2A3B47}
+.hero .block h3{color:#fff}
+.hero .block p{color:#DCE3E6 !important}
+.hero a:not(.btn){color:#fff}
+.hero .btn.fill,.hero .btn.accent{background:#fff;border-color:#fff;color:var(--ink)}
+.hero .btn.ghost,.hero .btn:not(.fill):not(.accent){border-color:#fff;color:#fff}
+.hero .note,.hero .tag{color:var(--band-sub)}
+
+/* home hero */
+.b-hero .box{background:var(--ink);color:#fff;border-radius:var(--box)}
+.b-hero h1{color:#fff}
+.b-hero p{color:var(--band-sub)}
+.b-hero .m-eyebrow,.b-hero .eyebrow{color:var(--band-label)}
+.b-hero .b1{background:#fff;color:var(--ink)}.b-hero .b1:hover{background:var(--accent);color:#fff}
+.b-hero .b2{background:transparent;color:#fff;border:1px solid #fff}.b-hero .b2:hover{background:#fff;color:var(--ink)}
+
+/* tinted boxes become quiet grey panels with a hairline */
+.sec.soft>.wrap,.b-ing .box,.b-band .box,.b-band.teal .box{background:var(--sand);border:1px solid var(--line);border-radius:var(--box)}
+.card.next{background:var(--sand);border-color:var(--line)}
+.sec+.sec:not(.soft):not(.contact)>.wrap{padding-top:var(--section);background:linear-gradient(var(--line),var(--line)) no-repeat top center/calc(100% - 2*var(--gutter)) 1px}
+.sec+.sec:not(.soft):not(.contact){padding-top:0}
+
+/* cards */
+.pcard,.block,.steps li,.dcard,.card,.m-tile,.m-dcard,.m-stats div{border-radius:var(--radius)}
+.m-stats b{font-family:var(--font-en);color:var(--ink)}
+.m-stats span{font-family:var(--font-kr)}
+
+/* tables: mono column labels */
+.tbl thead th{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tbl td.num{font-family:var(--mono)}
+
+/* closing band */
+.b-cta .box,.sec.contact>.wrap{border-radius:var(--box)}
+
+/* photos and floating badges: square corners too */
+.slot,.slot img,.b-hero .pic,.b-band .pic{border-radius:var(--radius)}
+.slot.photo.cover{border-radius:var(--radius)}
+.card .slot{border-radius:0}
+.badge{border-radius:var(--radius);box-shadow:0 6px 18px rgba(20,33,43,.10)}
+.m-chips a{border-radius:3px}
+
+/* logo: one-colour ink version (logo spec ①) to match the ink bands */
+.logo .tile{background:#1f2d3d}
+/* floating buttons: calmer, square-cornered */
+.fab a{border-radius:4px;box-shadow:0 6px 18px rgba(20,33,43,.18)}
+
+/* one content width for every page: product datasheets follow the site wrap */
+body .ds .w{max-width:1280px;padding:0 var(--gutter)}
+
+/* product photo in the datasheet band: portrait studio shots */
+body .ds-band .pimg{aspect-ratio:4/5;background:#ECEDEE}
+body .ds-band .pimg img{width:100%;height:100%;object-fit:cover}
